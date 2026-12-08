@@ -46,7 +46,7 @@
     },
     {
       "name": "issue_refund",
-      "description": "Issues a refund. Calls Stripe under the hood.",
+      "description": "Refund money on a PAID transaction back to the customer's card. amount is in dollars and may be partial: refund only what was overcharged, not the whole transaction. Take transaction_id from get_billing_history (the disputed charge). Use this whenever a customer asks for money back on a charge they already paid.",
       "input_schema": {
         "type": "object",
         "properties": {
@@ -59,7 +59,7 @@
     },
     {
       "name": "adjust_invoice",
-      "description": "Invoice adjustment",
+      "description": "Add a credit or correction to an OPEN (unpaid) invoice. Do not use for charges that are already paid; use issue_refund for those.",
       "input_schema": {
         "type": "object",
         "properties": {
